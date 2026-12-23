@@ -139,10 +139,9 @@ template:
           - name: join
             type: TEXT
             runnable: true
-            # LF is set explicitly because this script may run under git-bash
-            # on Windows, where a CRLF body fails at the first line with
-            # "$'\r': command not found" rather than anything diagnosable.
-            endOfLine: LF
+            # Without endOfLine the worker writes this script as it is here,
+            # with LF line endings, which git-bash on Windows needs. Setting
+            # endOfLine would require FEATURE_BUNDLE_1 (sqi 0.7.0 or later).
             data: |
               #!/usr/bin/env bash
               set -euo pipefail

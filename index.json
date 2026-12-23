@@ -97,7 +97,7 @@
       "category": "Transcoding",
       "version": "1.0.0",
       "definition": "sqi/ffmpeg-segment-transcode-bash.yaml",
-      "sha256": "42c71f19b1efbddcffca3822be464cd8b0f742bdc7aee9e674e52243e5c544db"
+      "sha256": "9c3e0a0282db12f122b4e7157cb5fbd7be6cc3cf7eb22fa3f0a4e0296129f45d"
     },
     {
       "name": "ffmpeg-segment-transcode-expr",
