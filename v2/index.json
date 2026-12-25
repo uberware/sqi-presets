@@ -1,0 +1,446 @@
+{
+  "presets": [
+    {
+      "name": "3delight-render",
+      "title": "3Delight Render",
+      "description": "Renders exported 3Delight NSI files with renderdl, one frame per task.",
+      "category": "Rendering",
+      "version": "1.0.0",
+      "definition": "sqi/3delight-render/1.0.0.yaml",
+      "sha256": "be65a2f31e7488e7188934938a0f9e01bd03319aa43c730df55219d7629f129e"
+    },
+    {
+      "name": "3dsmax-render",
+      "title": "3ds Max Render",
+      "description": "Renders a saved 3ds Max scene headless with 3dsmaxcmd on Windows workers, one frame per task by default.",
+      "category": "Rendering",
+      "version": "1.0.0",
+      "definition": "sqi/3dsmax-render/1.0.0.yaml",
+      "sha256": "858586c176cc103192bd20206c3e237640859bb7859f466b97bcba553eda333c"
+    },
+    {
+      "name": "after-effects-queue-render",
+      "title": "After Effects Queue Render",
+      "description": "Renders everything a saved After Effects project has queued, as one task on one Windows or macOS worker, with aerender.",
+      "category": "Rendering",
+      "version": "1.0.0",
+      "definition": "sqi/after-effects-queue-render/1.0.0.yaml",
+      "sha256": "7849028b1faade004ec29cfa5d0fe5a91de2eb19e73ff85906bf0fcb76e881d8"
+    },
+    {
+      "name": "after-effects-render",
+      "title": "After Effects Render",
+      "description": "Renders one render-queue item of a saved After Effects project with aerender on Windows or macOS workers, up to ten frames per task by default.",
+      "category": "Rendering",
+      "version": "1.0.0",
+      "definition": "sqi/after-effects-render/1.0.0.yaml",
+      "sha256": "a913dc51b2e38e318c05221699b05ce2bdffd2799f7bbac6378af32b74abb62b"
+    },
+    {
+      "name": "arnold-kick-render",
+      "title": "Arnold Kick Render",
+      "description": "Renders exported Arnold scene files with kick, one frame per task.",
+      "category": "Rendering",
+      "version": "1.0.0",
+      "definition": "sqi/arnold-kick-render/1.0.0.yaml",
+      "sha256": "a54230e1a493e00d5dbcfaa9e41b031698fedcfa08b7c17186bee1709e835401"
+    },
+    {
+      "name": "arnold-kick-tile-render",
+      "title": "Arnold Kick Tile Render",
+      "description": "Renders each frame of exported Arnold scene files as a grid of kick render regions, then assembles the tiles into one image with oiiotool.",
+      "category": "Rendering",
+      "version": "1.0.0",
+      "definition": "sqi/arnold-kick-tile-render/1.0.0.yaml",
+      "sha256": "101015870355435e02cf66b99bd22b6d6a01a4d7ce49fa7de6012957d6ee4403"
+    },
+    {
+      "name": "blender-batch-render",
+      "title": "Blender Batch Render",
+      "description": "Renders a saved .blend file headless with Blender's batch mode, one frame per task by default.",
+      "category": "Rendering",
+      "version": "1.0.0",
+      "definition": "sqi/blender-batch-render/1.0.0.yaml",
+      "sha256": "732603ae41ff2b93284d1f808a30306d276f81a7bef762f0e155590a345f3a66"
+    },
+    {
+      "name": "blender-view-layer-render",
+      "title": "Blender View Layer Render",
+      "description": "Renders one named view layer of a saved .blend file headless with Blender's batch mode, one frame per task by default.",
+      "category": "Rendering",
+      "version": "1.0.0",
+      "definition": "sqi/blender-view-layer-render/1.0.0.yaml",
+      "sha256": "cbe66a6ebfe5c05e738a0f6922e77d46aae0042e29a7ec2e5902d31195a99bb5"
+    },
+    {
+      "name": "cinema4d-render",
+      "title": "Cinema 4D Render",
+      "description": "Renders a saved Cinema 4D scene headless with Commandline, one frame per task by default.",
+      "category": "Rendering",
+      "version": "1.0.0",
+      "definition": "sqi/cinema4d-render/1.0.0.yaml",
+      "sha256": "b5eb887ca3ba45b9d2dbdbdcbfd8b7c3b05ee67d1234009df94f767bfe53a92e"
+    },
+    {
+      "name": "cinema4d-take-render",
+      "title": "Cinema 4D Take Render",
+      "description": "Renders one named take of a saved Cinema 4D scene headless with Commandline, one frame per task by default.",
+      "category": "Rendering",
+      "version": "1.0.0",
+      "definition": "sqi/cinema4d-take-render/1.0.0.yaml",
+      "sha256": "9e0e7fbd5eca044fbf333cbf01becbbc2afc02503586bc6fb0951e865bc30c9f"
+    },
+    {
+      "name": "ffmpeg-segment-transcode-bash",
+      "title": "FFmpeg Segment Transcode (Bash)",
+      "description": "Splits a video into fixed-length slices, transcodes each on a different worker, then joins them with a bash script, so it needs Linux or macOS workers.",
+      "category": "Transcoding",
+      "version": "1.0.0",
+      "definition": "sqi/ffmpeg-segment-transcode-bash/1.0.0.yaml",
+      "sha256": "9c3e0a0282db12f122b4e7157cb5fbd7be6cc3cf7eb22fa3f0a4e0296129f45d"
+    },
+    {
+      "name": "ffmpeg-segment-transcode-expr",
+      "title": "FFmpeg Segment Transcode (Portable)",
+      "description": "Splits a video into fixed-length slices, transcodes each on a different worker, then joins them with a template-generated file list so it runs on Linux, macOS and Windows workers alike.",
+      "category": "Transcoding",
+      "version": "1.0.0",
+      "definition": "sqi/ffmpeg-segment-transcode-expr/1.0.0.yaml",
+      "sha256": "238fd064026e7941e0ef874f7552e470d62171adfdbebfedd416f1ec89015529"
+    },
+    {
+      "name": "ffmpeg-segment-transcode-powershell",
+      "title": "FFmpeg Segment Transcode (PowerShell)",
+      "description": "Splits a video into fixed-length slices, transcodes each on a different worker, then joins them with a PowerShell script, so it needs Windows workers.",
+      "category": "Transcoding",
+      "version": "1.0.0",
+      "definition": "sqi/ffmpeg-segment-transcode-powershell/1.0.0.yaml",
+      "sha256": "b5af8e992ffd8e4403158344a9a4c35bbb207f72701c8f1efccf8637864a76b6"
+    },
+    {
+      "name": "ffmpeg-sequence-encode",
+      "title": "FFmpeg Sequence Encode",
+      "description": "Encodes a numbered image sequence into a single video file on one worker.",
+      "category": "Transcoding",
+      "version": "1.0.0",
+      "definition": "sqi/ffmpeg-sequence-encode/1.0.0.yaml",
+      "sha256": "b37ff586439a211efd90a4920d1918cd9d26f2844ff512a199ed53aa9c9ae65c"
+    },
+    {
+      "name": "ffmpeg-transcode",
+      "title": "FFmpeg Transcode",
+      "description": "Converts one video file to another format on a single worker, start to finish.",
+      "category": "Transcoding",
+      "version": "1.0.0",
+      "definition": "sqi/ffmpeg-transcode/1.0.0.yaml",
+      "sha256": "4503e42c0737c4cc385aa51725a295ff8dbc8666be2b566f21a1a35c7a90ab9d"
+    },
+    {
+      "name": "fusion-render",
+      "title": "Fusion Render",
+      "description": "Renders a saved Fusion composition with Fusion Render Node, ten frames per task by default, writing wherever the comp's Savers say.",
+      "category": "Rendering",
+      "version": "1.0.0",
+      "definition": "sqi/fusion-render/1.0.0.yaml",
+      "sha256": "06e4646cf7c6c612222d434661dfe0fca114671e423b442377f170d2f085b428"
+    },
+    {
+      "name": "fusion-saver-render",
+      "title": "Fusion Saver Render",
+      "description": "Renders one Saver of a saved Fusion composition with Fusion Render Node, ten frames per task by default. The Render Node runs the preset's own Lua script.",
+      "category": "Rendering",
+      "version": "1.0.0",
+      "definition": "sqi/fusion-saver-render/1.0.0.yaml",
+      "sha256": "ae7cc2d7b59775ed3c18046344b4c21b3f22054ab60a4b9dfcdb601e3edbd25f"
+    },
+    {
+      "name": "houdini-rop-render",
+      "title": "Houdini ROP Render",
+      "description": "Renders a ROP from a saved Houdini hip file with hython, in frame chunks.",
+      "category": "Rendering",
+      "version": "1.0.0",
+      "definition": "sqi/houdini-rop-render/1.0.0.yaml",
+      "sha256": "0b0265c62670235346ab8b8b67a9c3b87fda2691873dd78acdc29c51b158a694"
+    },
+    {
+      "name": "husk-usd-render",
+      "title": "Husk USD Render",
+      "description": "Renders a USD stage with SideFX husk through Karma or any Hydra delegate, one frame per task by default.",
+      "category": "Rendering",
+      "version": "1.0.0",
+      "definition": "sqi/husk-usd-render/1.0.0.yaml",
+      "sha256": "2fae2ba5fa3cf66a63a45a7e3f46d3d9a0760769a1dd2c0979c0621cc53ea049"
+    },
+    {
+      "name": "hython-script",
+      "title": "Run a Python Script in Houdini",
+      "description": "Loads a Houdini hip file and runs a Python script in that session, once per frame or chunk of frames.",
+      "category": "General",
+      "version": "1.0.0",
+      "definition": "sqi/hython-script/1.0.0.yaml",
+      "sha256": "3b0a216ed432198e89dad9fadc6b4929870d691277ce2e12ef17c2991592a002"
+    },
+    {
+      "name": "katana-render",
+      "title": "Katana Render",
+      "description": "Renders one named Render node of a saved Katana project in batch mode, one frame per task by default.",
+      "category": "Rendering",
+      "version": "1.0.0",
+      "definition": "sqi/katana-render/1.0.0.yaml",
+      "sha256": "321b35cb6d90716741ae7f3ebd0feb0dc34acd6f04237ce9cce25e54f8b09e28"
+    },
+    {
+      "name": "keyshot-render",
+      "title": "KeyShot Render",
+      "description": "Renders a frame range of a saved KeyShot scene headless, ten frames per task by default, one numbered image file per frame.",
+      "category": "Rendering",
+      "version": "1.0.0",
+      "definition": "sqi/keyshot-render/1.0.0.yaml",
+      "sha256": "312db0a4e711eeadda77e38dc8e9e4a8e6a748102c05ec1a70ab6540fcfd3860"
+    },
+    {
+      "name": "keyshot-studio-render",
+      "title": "KeyShot Studio Render",
+      "description": "Renders a frame range of one named studio of a saved KeyShot scene headless, ten frames per task by default, one numbered image file per frame.",
+      "category": "Rendering",
+      "version": "1.0.0",
+      "definition": "sqi/keyshot-studio-render/1.0.0.yaml",
+      "sha256": "ab9adbad4b617c0931846c58409149c78fdc7ee0b130b0401205aa58de1551bb"
+    },
+    {
+      "name": "mantra-render",
+      "title": "Mantra Render",
+      "description": "Renders exported Mantra IFD files with mantra, one frame per task.",
+      "category": "Rendering",
+      "version": "1.0.0",
+      "definition": "sqi/mantra-render/1.0.0.yaml",
+      "sha256": "0e533d86b6242c942866da377e9c02134d238eeceb1c745f6b0773b1acfb849f"
+    },
+    {
+      "name": "maya-layer-render",
+      "title": "Maya Layer Render",
+      "description": "Renders one named render layer of a saved Maya scene with the Render batch command, one frame per task by default.",
+      "category": "Rendering",
+      "version": "1.0.0",
+      "definition": "sqi/maya-layer-render/1.0.0.yaml",
+      "sha256": "d45b12039bf3a37648e65fc3d4661dd1bab239b05d638cd685c9a15090ab70c5"
+    },
+    {
+      "name": "maya-scene-render",
+      "title": "Maya Scene Render",
+      "description": "Renders every renderable layer of a saved Maya scene with the Render batch command, one frame per task by default.",
+      "category": "Rendering",
+      "version": "1.0.0",
+      "definition": "sqi/maya-scene-render/1.0.0.yaml",
+      "sha256": "db8ddcc8c72b45d32c88b85f8491b1253d09599db2eedcab3c8886bb881f7572"
+    },
+    {
+      "name": "mistika-boutique-render",
+      "title": "Mistika Ultima \u0026 Boutique Render",
+      "description": "Renders a saved Mistika Ultima or Boutique project on the command line, in frame chunks.",
+      "category": "Rendering",
+      "version": "1.0.0",
+      "definition": "sqi/mistika-boutique-render/1.0.0.yaml",
+      "sha256": "51abe8d94069bdc2211839e6cba30e42198fb5e007c2d0590d1f71dfce6f0b5b"
+    },
+    {
+      "name": "mistika-vr-render",
+      "title": "Mistika VR Render",
+      "description": "Renders a saved Mistika VR project on the command line, in frame chunks.",
+      "category": "Rendering",
+      "version": "1.0.0",
+      "definition": "sqi/mistika-vr-render/1.0.0.yaml",
+      "sha256": "f614463eb62ed3e410df3cc748228c075a3669d3a47c1899bb51781fbcc7e962"
+    },
+    {
+      "name": "mistika-workflows-render",
+      "title": "Mistika Workflows Render",
+      "description": "Renders a saved Mistika Workflows graph on the command line, in frame chunks.",
+      "category": "Rendering",
+      "version": "1.0.0",
+      "definition": "sqi/mistika-workflows-render/1.0.0.yaml",
+      "sha256": "86e75375a873b5525c3c9565dfc3460da55ac40d02416b1f81bf427acfa20428"
+    },
+    {
+      "name": "modo-pass-group-render",
+      "title": "Modo Pass Group Render",
+      "description": "Renders one named pass group of a saved Modo scene headless with modo_cl, one frame per task by default.",
+      "category": "Rendering",
+      "version": "1.0.0",
+      "definition": "sqi/modo-pass-group-render/1.0.0.yaml",
+      "sha256": "f8951a785c3fb209efa0427b9506a100663fba51908a5ee3635269a691c0bb4c"
+    },
+    {
+      "name": "modo-render",
+      "title": "Modo Render",
+      "description": "Renders a frame range of a saved Modo scene headless with modo_cl, one frame per task by default, using the scene's own render outputs.",
+      "category": "Rendering",
+      "version": "1.0.0",
+      "definition": "sqi/modo-render/1.0.0.yaml",
+      "sha256": "44dc54656273c399745f5351def2605622f00e7d678b734520946859230eca00"
+    },
+    {
+      "name": "nuke-script-render",
+      "title": "Nuke Script Render",
+      "description": "Renders every enabled Write node of a saved Nuke script, in frame chunks.",
+      "category": "Rendering",
+      "version": "1.0.0",
+      "definition": "sqi/nuke-script-render/1.0.0.yaml",
+      "sha256": "d5d65fc5e41efb2519a9e82425ed48e5cb99ee4f57ca2c6574b9b2996d0c100d"
+    },
+    {
+      "name": "nuke-write-render",
+      "title": "Nuke Write Render",
+      "description": "Renders one named Write node from a saved Nuke script, in frame chunks.",
+      "category": "Rendering",
+      "version": "1.0.0",
+      "definition": "sqi/nuke-write-render/1.0.0.yaml",
+      "sha256": "de2be57349abcd11b68ea341cdc15a178d9df1646f70a90370d0f5db5b1b3169"
+    },
+    {
+      "name": "oiiotool-process",
+      "title": "OIIO Tool Process",
+      "description": "Converts or processes an image sequence with OpenImageIO's oiiotool: format conversion, resizing, colour conversion and more.",
+      "category": "Image Processing",
+      "version": "1.0.0",
+      "definition": "sqi/oiiotool-process/1.0.0.yaml",
+      "sha256": "9a9c420ffac80bd3360e0427e90a1f93f13d8420508dd1a0d35a9027e0ff8124"
+    },
+    {
+      "name": "prman-render",
+      "title": "RenderMan Render",
+      "description": "Renders exported RenderMan RIB files with prman, one frame per task.",
+      "category": "Rendering",
+      "version": "1.0.0",
+      "definition": "sqi/prman-render/1.0.0.yaml",
+      "sha256": "2b6a4ab70346b9e98155e3f90312875ffe1e797d5655bb282bcf0ae68b142060"
+    },
+    {
+      "name": "redshift-standalone-render",
+      "title": "Redshift Standalone Render",
+      "description": "Renders exported Redshift scene files with redshiftCmdLine, one frame per task.",
+      "category": "Rendering",
+      "version": "1.1.0",
+      "definition": "sqi/redshift-standalone-render/1.1.0.yaml",
+      "sha256": "f1feb3ae3e9800503a8aba97a543ca12715dbb095e6e66aad4b1c0656f511224",
+      "min_sqi_version": "0.7.0"
+    },
+    {
+      "name": "silhouette-render",
+      "title": "Silhouette Render",
+      "description": "Renders one named output node of one session of a saved Silhouette project with sfxcmd, ten frames per task by default.",
+      "category": "Rendering",
+      "version": "1.0.0",
+      "definition": "sqi/silhouette-render/1.0.0.yaml",
+      "sha256": "6cc1b5c8e2a7a25f2860dfca20956b33302aae10e0115442ccc2ae77709363f9"
+    },
+    {
+      "name": "silhouette-render-all",
+      "title": "Silhouette Render All",
+      "description": "Renders every output node of the active session of a saved Silhouette project with sfxcmd, ten frames per task by default.",
+      "category": "Rendering",
+      "version": "1.0.0",
+      "definition": "sqi/silhouette-render-all/1.0.0.yaml",
+      "sha256": "c22f89074a1cb3e4837dd70da08138fa42859ccec75071bd645925081d5c6fcb"
+    },
+    {
+      "name": "test-render-bash",
+      "title": "Test Render (Bash)",
+      "description": "Simulates a render on any worker without a renderer installed, sleeping per frame and optionally failing or hanging chosen frames.",
+      "category": "Testing",
+      "version": "1.0.0",
+      "definition": "testing/test-render-bash/1.0.0.yaml",
+      "sha256": "04c0a713e508af0350b5851e99c47aaff4654deac1d147d5bdc73243abdd6f45"
+    },
+    {
+      "name": "test-render-powershell",
+      "title": "Test Render (PowerShell)",
+      "description": "Simulates a render on any Windows worker without a renderer installed, sleeping per frame and optionally failing or hanging chosen frames.",
+      "category": "Testing",
+      "version": "1.0.0",
+      "definition": "testing/test-render-powershell/1.0.0.yaml",
+      "sha256": "debac8ee6ad28da9bd1adfa176c2acf0383e96d27f05fd775a50871b1f2d418d"
+    },
+    {
+      "name": "test-steps-bash",
+      "title": "Test Steps (Bash)",
+      "description": "Simulates a three-step pipeline - render, publish, notify - so step dependencies and ordering can be exercised without a renderer.",
+      "category": "Testing",
+      "version": "1.0.0",
+      "definition": "testing/test-steps-bash/1.0.0.yaml",
+      "sha256": "59c24f3d3e301dd8f3a51e359f9a4abe63dd4e61307d8a9a42dba5e78729c020"
+    },
+    {
+      "name": "test-steps-powershell",
+      "title": "Test Steps (PowerShell)",
+      "description": "Simulates a three-step pipeline - render, publish, notify - on Windows workers, so step dependencies can be exercised without a renderer.",
+      "category": "Testing",
+      "version": "1.0.0",
+      "definition": "testing/test-steps-powershell/1.0.0.yaml",
+      "sha256": "13debf4fe5deec5b2c26aea85b533476a130ee4a8b742caff2947381b9c66449"
+    },
+    {
+      "name": "unreal-mrq-job-render",
+      "title": "Unreal Movie Render Queue Job Render",
+      "description": "Renders one level sequence on one map with one Movie Render Queue config in an Unreal Engine 5 project, as a single task on a Windows or macOS worker, through the preset's own Python script.",
+      "category": "Rendering",
+      "version": "1.0.0",
+      "definition": "sqi/unreal-mrq-job-render/1.0.0.yaml",
+      "sha256": "9226645a97e0cfbaf97785a150456c9a18b06724c97ed7f50e1083d39d85d59a"
+    },
+    {
+      "name": "unreal-mrq-queue-render",
+      "title": "Unreal Movie Render Queue Queue Render",
+      "description": "Renders every job of a saved Movie Pipeline Queue asset in an Unreal Engine 5 project, as a single task on a Windows or macOS worker, through the preset's own Python script.",
+      "category": "Rendering",
+      "version": "1.0.0",
+      "definition": "sqi/unreal-mrq-queue-render/1.0.0.yaml",
+      "sha256": "b9783f5857b2fd0d4979109a447cca4a698e5578c52c335b26a78a1ba82b1912"
+    },
+    {
+      "name": "unreal-mrq-shot-render",
+      "title": "Unreal Movie Render Queue Shot Render",
+      "description": "Renders one level sequence on one map with one Movie Render Queue config in an Unreal Engine 5 project, one task per shot, on Windows or macOS workers, through the preset's own Python script.",
+      "category": "Rendering",
+      "version": "1.0.0",
+      "definition": "sqi/unreal-mrq-shot-render/1.0.0.yaml",
+      "sha256": "156c3d92b35566cf9d488e4a08bb78e47e2897631eef659b0e7bfa9007451525"
+    },
+    {
+      "name": "usdrecord-render",
+      "title": "USD Record Render",
+      "description": "Renders image frames of a USD stage with Houdini's usdrecord, for quick review renders and turntables.",
+      "category": "Rendering",
+      "version": "1.0.0",
+      "definition": "sqi/usdrecord-render/1.0.0.yaml",
+      "sha256": "acc36390e57ebc25be174d9ac13331d4fec9d9e495e2315fb43db6b0487836fc"
+    },
+    {
+      "name": "vray-standalone-render",
+      "title": "V-Ray Standalone Render",
+      "description": "Renders an exported V-Ray scene with V-Ray Standalone, one frame per task by default.",
+      "category": "Rendering",
+      "version": "1.0.0",
+      "definition": "sqi/vray-standalone-render/1.0.0.yaml",
+      "sha256": "013b04f0cbe09bccfc337dbe41d1bb9ff0e9a8e3f45aa4552039b677b9045192"
+    },
+    {
+      "name": "vred-render",
+      "title": "VRED Render",
+      "description": "Renders a saved VRED scene headless with VRED Core, ten frames per task by default, using the scene's own render settings.",
+      "category": "Rendering",
+      "version": "1.0.0",
+      "definition": "sqi/vred-render/1.0.0.yaml",
+      "sha256": "10d4760c9ce7cd291f8c101e7b0ae576c1584e37f8e14b88da6a5caa8f9d4cca"
+    },
+    {
+      "name": "vred-viewpoint-render",
+      "title": "VRED Viewpoint Render",
+      "description": "Renders one named viewpoint or camera of a saved VRED scene headless with VRED Core, ten frames per task by default.",
+      "category": "Rendering",
+      "version": "1.0.0",
+      "definition": "sqi/vred-viewpoint-render/1.0.0.yaml",
+      "sha256": "dc664ae8f5693726cc64f2086c1c377131e6bd87e125d0b281629906b888f1dc"
+    }
+  ]
+}
